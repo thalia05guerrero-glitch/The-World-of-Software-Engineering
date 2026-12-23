@@ -8,6 +8,9 @@
 <title>The World of Software Engineering</title>
 
 <style>
+
+/* GENERAL DESIGN */
+
 * {
     box-sizing: border-box;
 }
@@ -32,11 +35,14 @@ header {
 
 header h1 {
     font-size: clamp(28px, 5vw, 45px);
+    margin-bottom: 10px;
 }
 
 header p {
     color: #c7dcff;
 }
+
+/* NAVIGATION */
 
 nav {
     background: #101d3a;
@@ -87,11 +93,14 @@ main {
         opacity: 0;
         transform: translateY(12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
+
+/* HERO */
 
 .hero {
     background: linear-gradient(135deg, #102b61, #262065, #532a82);
@@ -120,6 +129,8 @@ main {
     display: block;
 }
 
+/* BUTTONS */
+
 .button {
     background: linear-gradient(90deg, #1976e9, #8755e8);
     color: white;
@@ -129,11 +140,12 @@ main {
     cursor: pointer;
     font-size: 15px;
     margin: 8px;
+    transition: 0.3s;
 }
 
 .button:hover {
     filter: brightness(1.2);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 h2 {
@@ -150,6 +162,8 @@ h3 {
     font-size: 17px;
 }
 
+/* PANELS */
+
 .panel {
     background: #132344;
     padding: 28px;
@@ -157,6 +171,8 @@ h3 {
     margin: 25px 0;
     border: 1px solid #294675;
 }
+
+/* CARDS */
 
 .cards {
     display: grid;
@@ -180,7 +196,7 @@ h3 {
     box-shadow: 0 10px 25px #0007;
 }
 
-.card img {
+.card img:not(.team-photo) {
     width: 100%;
     height: 155px;
     object-fit: cover;
@@ -191,6 +207,8 @@ h3 {
 .icon {
     font-size: 42px;
 }
+
+/* TABLES */
 
 .table-container {
     overflow-x: auto;
@@ -218,6 +236,8 @@ tr:hover td {
     background: #1c335d;
 }
 
+/* INFORMATION IMAGES */
+
 .image-section {
     width: 100%;
     max-height: 380px;
@@ -226,9 +246,7 @@ tr:hover td {
     margin: 20px 0;
 }
 
-.language-card {
-    position: relative;
-}
+/* HOVER EFFECTS */
 
 .language-card .extra {
     background: #304d91;
@@ -242,6 +260,8 @@ tr:hover td {
 .language-card:focus-within .extra {
     display: block;
 }
+
+/* FORMS */
 
 input, textarea, select {
     width: 100%;
@@ -263,21 +283,32 @@ label {
     font-weight: bold;
 }
 
+/* TEAM */
+
 .team-card {
     text-align: center;
 }
 
-.avatar {
-    width: 105px;
-    height: 105px;
+.team-photo {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    object-position: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, #2689ec, #9353dd);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 38px;
-    margin: auto;
     border: 4px solid #9edcff;
+    display: block;
+    margin: 0 auto 18px;
+    box-shadow: 0 0 20px rgba(110, 180, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover .team-photo {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(160, 110, 255, 0.9);
+}
+
+.team-card h3 {
+    min-height: 55px;
 }
 
 .code {
@@ -287,11 +318,14 @@ label {
     border-radius: 20px;
     padding: 5px 15px;
     font-weight: bold;
+    margin-top: 10px;
 }
 
 .source-link {
     color: #86dfff;
 }
+
+/* FOOTER */
 
 footer {
     background: #071126;
@@ -301,7 +335,10 @@ footer {
     color: #b9c8e6;
 }
 
+/* RESPONSIVE DESIGN */
+
 @media(max-width: 600px) {
+
     nav {
         position: static;
     }
@@ -323,6 +360,7 @@ footer {
         padding: 20px;
     }
 }
+
 </style>
 </head>
 
@@ -357,22 +395,21 @@ src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200"
 alt="Computer screen showing programming code">
 
 <p>
-Software Engineering is one of the disciplines that helps
-shape the modern digital world. It combines programming,
-creativity, mathematics, teamwork and problem-solving
-to develop useful technological solutions.
+Software Engineering is a discipline that combines
+programming, creativity, mathematics, teamwork and
+problem-solving to develop useful technological solutions.
 </p>
 
 <p>
-From mobile applications and educational platforms to
-healthcare systems and artificial intelligence, software
-plays an important role in our everyday lives.
+From mobile applications and educational platforms
+to healthcare systems and artificial intelligence,
+software plays an important role in modern society.
 </p>
 
 <p>
 This educational website introduces the fundamental
 concepts of Software Engineering, explains popular
-programming languages, explores professional opportunities
+programming languages, explores career opportunities
 and shares the experiences of university students.
 </p>
 
@@ -382,7 +419,7 @@ Explore Software Engineering
 
 </div>
 
-<h2>Why Should We Learn About Software Engineering?</h2>
+<h2>Why Is Software Engineering Important?</h2>
 
 <div class="cards">
 
@@ -408,17 +445,17 @@ and systems that solve real-world problems.
 <div class="icon">🤝</div>
 <h3>Collaboration</h3>
 <p>
-Software projects often require teamwork between
+Software projects require teamwork between
 developers, designers, testers and other professionals.
 </p>
 </div>
 
 <div class="card">
 <div class="icon">🚀</div>
-<h3>Professional Development</h3>
+<h3>Professional Opportunities</h3>
 <p>
-The field offers opportunities to specialize in
-web development, cybersecurity, databases,
+Software Engineering offers opportunities
+in web development, databases, cybersecurity,
 artificial intelligence and other areas.
 </p>
 </div>
@@ -426,15 +463,22 @@ artificial intelligence and other areas.
 </div>
 
 <div class="panel">
-<h3>What Will You Discover?</h3>
+
+<h3>What Will You Learn?</h3>
 
 <p>
-Throughout this website, you will learn how software
-is designed, developed, tested and maintained.
-You will also compare programming technologies,
-understand different professional roles and explore
-the academic journey of Software Engineering students.
+Throughout this website, you will discover
+how software is designed, developed, tested
+and maintained.
 </p>
+
+<p>
+You will also compare programming technologies,
+understand different professional roles
+and explore the academic experiences of
+Software Engineering students.
+</p>
+
 </div>
 
 </section>
@@ -447,8 +491,8 @@ the academic journey of Software Engineering students.
 <h2>💻 About Software Engineering</h2>
 
 <p class="intro">
-Software Engineering is a discipline that applies
-engineering principles to the development of software.
+Software Engineering applies engineering principles
+to the development and maintenance of software systems.
 </p>
 
 <img
@@ -468,11 +512,15 @@ and maintenance of software systems.
 </p>
 
 <p>
-Unlike simply writing a computer program,
-Software Engineering considers the entire
-software development process, including
-requirements, architecture, quality, security,
-documentation and maintenance.
+Unlike simply writing computer programs,
+Software Engineering considers the complete
+software development process.
+</p>
+
+<p>
+This includes requirements analysis,
+software architecture, design, programming,
+testing, documentation, security and maintenance.
 </p>
 
 <p>
@@ -483,7 +531,7 @@ efficient, secure and maintainable.
 
 </div>
 
-<h3>Why Is Software Engineering Important?</h3>
+<h3>Applications of Software Engineering</h3>
 
 <div class="cards">
 
@@ -499,9 +547,8 @@ and digital healthcare services.
 <div class="card">
 <h3>🎓 Education</h3>
 <p>
-Educational software enables virtual classrooms,
-online examinations, academic administration
-and digital learning resources.
+Educational platforms enable virtual classrooms,
+online examinations and digital learning resources.
 </p>
 </div>
 
@@ -509,8 +556,7 @@ and digital learning resources.
 <h3>🏦 Business</h3>
 <p>
 Organizations use software for inventory,
-financial transactions, customer management
-and business operations.
+financial transactions and customer management.
 </p>
 </div>
 
@@ -518,8 +564,7 @@ and business operations.
 <h3>🚗 Transportation</h3>
 <p>
 Software supports navigation systems,
-traffic management, transportation services
-and route planning.
+traffic management and route planning.
 </p>
 </div>
 
@@ -528,15 +573,15 @@ and route planning.
 <h3>Software Development Life Cycle</h3>
 
 <p>
-The Software Development Life Cycle, commonly
-called SDLC, describes activities used to
-plan, create, evaluate, deliver and improve
-software systems.
+The Software Development Life Cycle (SDLC)
+describes activities used to plan, create,
+evaluate, deliver and improve software.
 </p>
 
 <div class="table-container">
 
 <table>
+
 <tr>
 <th>Stage</th>
 <th>Description</th>
@@ -546,13 +591,13 @@ software systems.
 <tr>
 <td>Requirements</td>
 <td>Identify user needs and system objectives.</td>
-<td>Helps developers understand the problem.</td>
+<td>Helps understand the problem.</td>
 </tr>
 
 <tr>
 <td>Design</td>
 <td>Plan architecture, interfaces and components.</td>
-<td>Provides a structure for development.</td>
+<td>Provides structure for development.</td>
 </tr>
 
 <tr>
@@ -564,7 +609,7 @@ software systems.
 <tr>
 <td>Testing</td>
 <td>Evaluate functionality and identify defects.</td>
-<td>Improves software quality and reliability.</td>
+<td>Improves quality and reliability.</td>
 </tr>
 
 <tr>
@@ -582,18 +627,12 @@ software systems.
 </table>
 </div>
 
-<h3>Software Development Methodologies</h3>
-
-<p>
-Software teams use different approaches
-to organize their work. The appropriate
-approach depends on project requirements,
-team organization and the expected changes.
-</p>
+<h3>Software Development Approaches</h3>
 
 <div class="table-container">
 
 <table>
+
 <tr>
 <th>Approach</th>
 <th>Characteristics</th>
@@ -604,8 +643,8 @@ team organization and the expected changes.
 <tr>
 <td>Waterfall</td>
 <td>Organizes major activities sequentially.</td>
-<td>Clear documentation and planned milestones.</td>
-<td>Changes can be difficult in later stages.</td>
+<td>Clear documentation and milestones.</td>
+<td>Changes can be difficult later.</td>
 </tr>
 
 <tr>
@@ -617,9 +656,9 @@ team organization and the expected changes.
 
 <tr>
 <td>DevOps</td>
-<td>Encourages collaboration between development and operations.</td>
+<td>Connects development and operations practices.</td>
 <td>Supports automated delivery and monitoring.</td>
-<td>Requires suitable tools and technical practices.</td>
+<td>Requires tools and technical discipline.</td>
 </tr>
 
 </table>
@@ -630,22 +669,23 @@ team organization and the expected changes.
 <h3>Software Quality and Security</h3>
 
 <p>
-Good software should satisfy its requirements,
-operate reliably, protect information and
-provide a usable experience.
+Good software should satisfy requirements,
+operate reliably, protect information
+and provide a usable experience.
 </p>
 
 <p>
 Security should be considered throughout
-development rather than only after a system
-has been completed.
+development rather than only after
+a system has been completed.
 </p>
 
 <p>
 The National Institute of Standards and
 Technology provides the Secure Software
-Development Framework, which describes
-practices for reducing software vulnerabilities.
+Development Framework (SSDF), which
+describes practices for reducing software
+vulnerabilities.
 </p>
 
 <a class="source-link"
@@ -667,8 +707,8 @@ Source: NIST Secure Software Development Framework
 
 <p class="intro">
 Programming languages allow developers
-to express instructions that computers
-can execute or interpret.
+to express instructions used to create
+software applications and computer systems.
 </p>
 
 <img
@@ -682,15 +722,19 @@ alt="Programming code on a computer screen">
 
 <p>
 Programming languages are fundamental tools
-for creating software applications, websites,
+for developing applications, websites,
 computer systems and technological solutions.
 </p>
 
 <p>
 Different languages offer different features,
 libraries and programming models.
-The selection of a language depends on
-the objectives and requirements of a project.
+</p>
+
+<p>
+Choosing an appropriate language depends
+on the objectives, requirements and
+technical characteristics of a project.
 </p>
 
 </div>
@@ -712,13 +756,12 @@ Python is a high-level programming language
 known for its readable syntax.
 </p>
 <p>
-It is widely used in automation,
-data analysis, artificial intelligence
-and web development.
+It is used in automation, data analysis,
+artificial intelligence and web development.
 </p>
 <div class="extra">
 <strong>Example:</strong>
-Data processing and machine learning applications.
+Machine learning and data processing applications.
 </div>
 </div>
 
@@ -727,12 +770,12 @@ Data processing and machine learning applications.
 <h3>Java</h3>
 <p>
 Java is a general-purpose programming
-language commonly used in enterprise
-applications and backend systems.
+language used in enterprise applications
+and backend systems.
 </p>
 <div class="extra">
 <strong>Example:</strong>
-Business management applications.
+Business management systems.
 </div>
 </div>
 
@@ -762,7 +805,7 @@ interactive websites and web applications.
 </p>
 <div class="extra">
 <strong>Example:</strong>
-Interactive menus and dynamic web interfaces.
+Dynamic web interfaces.
 </div>
 </div>
 
@@ -770,12 +813,12 @@ Interactive menus and dynamic web interfaces.
 <div class="icon">🗄️</div>
 <h3>SQL</h3>
 <p>
-SQL is a language used to define,
-query and manage data in relational databases.
+SQL is used to define, query and
+manage data in relational databases.
 </p>
 <div class="extra">
 <strong>Example:</strong>
-Retrieving student records from a database.
+Retrieving student information from a database.
 </div>
 </div>
 
@@ -786,6 +829,7 @@ Retrieving student records from a database.
 <div class="table-container">
 
 <table>
+
 <tr>
 <th>Technology</th>
 <th>Main Application</th>
@@ -831,15 +875,15 @@ Retrieving student records from a database.
 </table>
 </div>
 
-<h3>How Should Developers Choose a Language?</h3>
-
 <div class="panel">
 
+<h3>How Should Developers Choose a Language?</h3>
+
 <p>
-Developers should consider the purpose of
-the application, performance requirements,
+Developers should consider the purpose
+of the application, performance requirements,
 available libraries, security needs,
-team experience and long-term maintenance.
+team experience and maintenance.
 </p>
 
 <p>
@@ -902,60 +946,42 @@ teamwork and continuous learning.
 <div class="card">
 <div class="icon">💻</div>
 <h3>Software Developer</h3>
-<p>
-Designs, develops, tests and maintains
-software applications.
-</p>
+<p>Designs, develops, tests and maintains applications.</p>
 <p><strong>Skills:</strong> Programming, debugging and testing.</p>
 </div>
 
 <div class="card">
 <div class="icon">🌐</div>
 <h3>Web Developer</h3>
-<p>
-Creates websites, web interfaces
-and online applications.
-</p>
+<p>Creates websites, web interfaces and online applications.</p>
 <p><strong>Skills:</strong> HTML, CSS, JavaScript and accessibility.</p>
 </div>
 
 <div class="card">
 <div class="icon">🗄️</div>
 <h3>Database Administrator</h3>
-<p>
-Manages databases, monitors performance
-and supports information security.
-</p>
+<p>Manages databases, monitors performance and supports security.</p>
 <p><strong>Skills:</strong> SQL, database design and backups.</p>
 </div>
 
 <div class="card">
 <div class="icon">🔐</div>
 <h3>Cybersecurity Specialist</h3>
-<p>
-Helps organizations identify
-and reduce security risks.
-</p>
+<p>Helps organizations identify and reduce security risks.</p>
 <p><strong>Skills:</strong> Networks, security and risk analysis.</p>
 </div>
 
 <div class="card">
 <div class="icon">🤖</div>
 <h3>AI Engineer</h3>
-<p>
-Develops systems that use
-artificial intelligence techniques.
-</p>
+<p>Develops systems that use artificial intelligence techniques.</p>
 <p><strong>Skills:</strong> Programming, mathematics and data analysis.</p>
 </div>
 
 <div class="card">
 <div class="icon">📱</div>
 <h3>Mobile Developer</h3>
-<p>
-Creates applications for smartphones
-and other mobile devices.
-</p>
+<p>Creates applications for smartphones and mobile devices.</p>
 <p><strong>Skills:</strong> Mobile development and interface design.</p>
 </div>
 
@@ -966,6 +992,7 @@ and other mobile devices.
 <div class="table-container">
 
 <table>
+
 <tr>
 <th>Career</th>
 <th>Main Responsibility</th>
@@ -1010,22 +1037,24 @@ and other mobile devices.
 <h3>Employment Outlook</h3>
 
 <p>
-According to the United States Bureau of Labor
-Statistics, the median annual wage for software
-developers was $135,980 in May 2025.
+According to the United States Bureau
+of Labor Statistics, the median annual
+wage for software developers was
+$135,980 in May 2025.
 </p>
 
 <p>
-The agency projects employment growth of
-approximately 10% from 2025 to 2035 for the
-combined occupational group of software
-developers, quality assurance analysts and testers.
+The agency projects employment growth
+of approximately 10% from 2025 to 2035
+for the combined occupational group
+of software developers, quality assurance
+analysts and testers.
 </p>
 
 <p>
-These figures describe the United States labor
-market and should not be interpreted as salary
-or employment estimates for Ecuador.
+These figures describe the United States
+labor market and should not be interpreted
+as salary or employment estimates for Ecuador.
 </p>
 
 <a class="source-link"
@@ -1089,6 +1118,7 @@ the exchange of ideas.
 <div class="table-container">
 
 <table>
+
 <tr>
 <th>Subject</th>
 <th>Knowledge</th>
@@ -1182,7 +1212,7 @@ Preview Experience
 </section>
 
 
-<!-- OUR TEAM -->
+<!-- OUR TEAM WITH PHOTOGRAPHS -->
 
 <section id="team" class="page">
 
@@ -1190,57 +1220,107 @@ Preview Experience
 
 <p class="intro">
 Meet the five Software Engineering students
-behind this educational project.
+behind this educational project at ESPOCH, Ecuador.
 </p>
 
 <p>
-The team members are presented
-in alphabetical order by surname.
+Our team members are presented in alphabetical
+order by surname.
 </p>
 
 <div class="cards">
 
+<!-- GABRIELA -->
+
 <div class="card team-card">
-<div class="avatar">GC</div>
+
+<img class="team-photo"
+src="gabriela.jpg"
+alt="Gabriela Lisbeth Chimborazo Sucuy">
+
 <h3>Gabriela Lisbeth Chimborazo Sucuy</h3>
+
 <p>Software Engineering Student</p>
 <p>ESPOCH - Ecuador</p>
+
 <span class="code">Code: 7652</span>
+
 </div>
 
+
+<!-- KATHERINE -->
+
 <div class="card team-card">
-<div class="avatar">KC</div>
+
+<img class="team-photo"
+src="katherine.jpg"
+alt="Katherine Mishell Chuquisala Carrasco">
+
 <h3>Katherine Mishell Chuquisala Carrasco</h3>
+
 <p>Software Engineering Student</p>
 <p>ESPOCH - Ecuador</p>
+
 <span class="code">Code: 7654</span>
+
 </div>
 
+
+<!-- DAVID -->
+
 <div class="card team-card">
-<div class="avatar">XF</div>
+
+<img class="team-photo"
+src="david.jpg"
+alt="Xavier David Fuenmayor Cumbicos">
+
 <h3>Xavier David Fuenmayor Cumbicos</h3>
+
 <p>Software Engineering Student</p>
 <p>ESPOCH - Ecuador</p>
+
 <span class="code">Code: 7656</span>
+
 </div>
 
+
+<!-- JESSICA -->
+
 <div class="card team-card">
-<div class="avatar">JG</div>
+
+<img class="team-photo"
+src="jessica.jpg"
+alt="Jessica Thalia Guerrero Yari">
+
 <h3>Jessica Thalia Guerrero Yari</h3>
+
 <p>Software Engineering Student</p>
 <p>ESPOCH - Ecuador</p>
+
 <span class="code">Code: 7661</span>
+
 </div>
+
+
+<!-- XIMENA -->
 
 <div class="card team-card">
-<div class="avatar">XO</div>
+
+<img class="team-photo"
+src="ximena.jpg"
+alt="Ximena Elizabeth Orozco Sánchez">
+
 <h3>Ximena Elizabeth Orozco Sánchez</h3>
+
 <p>Software Engineering Student</p>
 <p>ESPOCH - Ecuador</p>
+
 <span class="code">Code: 7670</span>
+
 </div>
 
 </div>
+
 
 <div class="panel">
 
@@ -1248,17 +1328,21 @@ in alphabetical order by surname.
 
 <p>
 The World of Software Engineering is an
-educational website developed to share
-information about software development,
-programming technologies, professional
-opportunities and student experiences.
+educational website created by students
+from ESPOCH in Ecuador.
 </p>
 
 <p>
-Our objective is to present useful
-and understandable information while
-encouraging interest in technology
-and Software Engineering.
+Our objective is to share reliable and
+understandable information about software
+development, programming languages,
+professional opportunities and student experiences.
+</p>
+
+<p>
+Through this project, we also develop
+our research, teamwork, communication
+and web development skills.
 </p>
 
 </div>
