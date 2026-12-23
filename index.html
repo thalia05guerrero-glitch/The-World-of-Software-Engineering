@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World of Software Engineering</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            color: #263449;
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: #101d3a;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: #203b70;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #78d8ff;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 35px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        h2 {
+            color: #174a91;
+        }
+
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #dceeff, #ffffff);
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #1769c2;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #eaf3ff;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #2580d9;
+        }
+
+        .card h3 {
+            color: #174a91;
+        }
+
+        footer {
+            background-color: #101d3a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>💻 The World of Software Engineering</h1>
+        <p>Exploring Technology, Programming and Innovation</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Software Engineering</a>
+        <a href="#languages">Programming Languages</a>
+        <a href="#careers">Career Opportunities</a>
+        <a href="#experience">My Experience</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <h2>Welcome to the World of Software Engineering!</h2>
+
+        <p>
+            Technology is an important part of our daily lives.
+            Software Engineering helps us create applications,
+            websites and computer systems that make our lives easier.
+        </p>
+
+        <p>
+            On this website, you will discover what Software
+            Engineering is, popular programming languages,
+            career opportunities and my personal experience
+            as a student.
+        </p>
+
+        <a href="#about" class="button">Explore More</a>
+    </section>
+
+    <section id="about">
+        <h2>📖 About Software Engineering</h2>
+
+        <h3>What is Software Engineering?</h3>
+
+        <p>
+            Software Engineering is a field of computer science
+            that focuses on designing, developing, testing
+            and maintaining software applications.
+        </p>
+
+        <p>
+            Software engineers use programming languages,
+            problem-solving skills and technology to create
+            solutions for different needs.
+        </p>
+
+        <h3>Why is Software Engineering Important?</h3>
+
+        <p>
+            Software Engineering is important because software
+            is used in education, healthcare, transportation,
+            communication, business and entertainment.
+        </p>
+
+        <p>
+            It helps people work more efficiently, communicate
+            easily and solve real-world problems.
+        </p>
+    </section>
+
+    <section id="languages">
+        <h2>👩‍💻 Programming Languages</h2>
+
+        <p>
+            Programming languages allow developers to communicate
+            instructions to computers. Each language has
+            different characteristics and applications.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Python</h3>
+                <p>
+                    Python is popular for artificial intelligence,
+                    automation and data analysis.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Java</h3>
+                <p>
+                    Java is commonly used to develop enterprise
+                    applications and backend systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>C++</h3>
+                <p>
+                    C++ is used in systems programming,
+                    game development and applications
+                    that require high performance.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>
+                    JavaScript helps developers create
+                    interactive websites and web applications.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>SQL</h3>
+                <p>
+                    SQL is a language used to manage and
+                    query information in relational databases.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="careers">
+        <h2>🚀 Career Opportunities</h2>
+
+        <p>
+            Software Engineering offers many career
+            opportunities in the technology industry.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Software Developer</h3>
+                <p>
+                    Designs, creates and maintains
+                    software applications.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Web Developer</h3>
+                <p>
+                    Creates websites and web applications
+                    for different purposes.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Database Administrator</h3>
+                <p>
+                    Organizes, manages and protects
+                    information stored in databases.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Cybersecurity Specialist</h3>
+                <p>
+                    Helps protect computer systems,
+                    networks and information.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>AI Engineer</h3>
+                <p>
+                    Develops intelligent systems
+                    using artificial intelligence.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>🎓 My Experience as a Software Engineering Student</h2>
+
+        <p>
+            My name is Jessica, and I am a Software Engineering
+            student at ESPOCH in Ecuador.
+        </p>
+
+        <p>
+            During my studies, I have learned about programming,
+            databases, data structures and operating systems.
+            These subjects have helped me understand how
+            computers and software applications work.
+        </p>
+
+        <p>
+            One of the most interesting parts of studying
+            Software Engineering is learning how to solve
+            problems using programming and logical thinking.
+        </p>
+
+        <p>
+            Although learning new technologies can sometimes
+            be challenging, every experience helps me improve
+            my knowledge and develop new skills.
+        </p>
+
+        <p>
+            My goal is to continue learning and become
+            a professional who can create useful technological
+            solutions for society.
+        </p>
+    </section>
+
+    <footer>
+        <p>The World of Software Engineering</p>
+        <p>Created by Jessica | ESPOCH | Ecuador</p>
+    </footer>
+
+</body>
+</html>
+        
