@@ -1,326 +1,750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The World of Software Engineering</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World of Software Engineering</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f7fc;
-            color: #263449;
-            line-height: 1.7;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        header {
-            background-color: #101d3a;
-            color: white;
-            text-align: center;
-            padding: 45px 20px;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080f25;
+    color: #e8efff;
+    line-height: 1.7;
+}
 
-        header h1 {
-            margin-bottom: 10px;
-        }
+header {
+    background: linear-gradient(120deg, #07142f, #193b83, #542a91);
+    padding: 35px 20px;
+    text-align: center;
+}
 
-        nav {
-            background-color: #203b70;
-            padding: 15px;
-            text-align: center;
-        }
+header h1 {
+    font-size: clamp(28px, 5vw, 45px);
+    margin-bottom: 8px;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-            font-weight: bold;
-            display: inline-block;
-        }
+header p {
+    color: #c7dcff;
+}
 
-        nav a:hover {
-            color: #78d8ff;
-        }
+nav {
+    background: #101d3a;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #334c83;
+}
 
-        section {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 35px;
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px #00000012;
-        }
+nav button {
+    background: transparent;
+    color: white;
+    border: 1px solid transparent;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+}
 
-        h2 {
-            color: #174a91;
-        }
+nav button:hover,
+nav button.active {
+    background: #365ec5;
+    border-color: #76b8ff;
+}
 
-        .hero {
-            text-align: center;
-            background: linear-gradient(135deg, #dceeff, #ffffff);
-        }
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px 18px;
+    min-height: 65vh;
+}
 
-        .button {
-            display: inline-block;
-            background-color: #1769c2;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            margin-top: 15px;
-        }
+.page {
+    display: none;
+    animation: appear 0.35s ease;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
+.page.active {
+    display: block;
+}
 
-        .card {
-            background-color: #eaf3ff;
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 5px solid #2580d9;
-        }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        .card h3 {
-            color: #174a91;
-        }
+.hero {
+    background: linear-gradient(135deg, #102b61, #262065, #532a82);
+    border-radius: 24px;
+    padding: 65px 35px;
+    text-align: center;
+    box-shadow: 0 15px 40px #0005;
+}
 
-        footer {
-            background-color: #101d3a;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
+.hero h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: white;
+}
 
-        @media (max-width: 600px) {
-            section {
-                margin: 15px;
-                padding: 20px;
-            }
-        }
-    </style>
+.hero p {
+    max-width: 760px;
+    margin: 20px auto;
+}
+
+.hero-icon {
+    font-size: 85px;
+}
+
+.button {
+    background: linear-gradient(90deg, #1976e9, #8755e8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px;
+}
+
+.button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+h2 {
+    color: #8fcaff;
+    font-size: 30px;
+}
+
+h3 {
+    color: #b5a1ff;
+}
+
+.intro {
+    color: #cbd8f4;
+    font-size: 17px;
+}
+
+.panel {
+    background: #132344;
+    padding: 28px;
+    border-radius: 16px;
+    margin: 25px 0;
+    border: 1px solid #294675;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.card {
+    background: linear-gradient(145deg, #172d55, #211d4b);
+    border: 1px solid #39528d;
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #8c8bff;
+    box-shadow: 0 10px 25px #0005;
+}
+
+.icon {
+    font-size: 42px;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #132344;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #3654a4;
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #33476d;
+    text-align: left;
+}
+
+tr:hover td {
+    background: #1c335d;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 18px;
+    border-radius: 8px;
+    border: 1px solid #536d9c;
+    background: #0b1832;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+label {
+    font-weight: bold;
+}
+
+.team-card {
+    text-align: center;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2689ec, #9353dd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin: auto;
+}
+
+footer {
+    background: #071126;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #314a78;
+    color: #b9c8e6;
+}
+
+@media(max-width: 600px) {
+    nav {
+        position: static;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .hero {
+        padding: 35px 18px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>💻 The World of Software Engineering</h1>
-        <p>Exploring Technology, Programming and Innovation</p>
-    </header>
+<header>
+    <h1>🌌 The World of Software Engineering</h1>
+    <p>Exploring Technology, Programming and Innovation</p>
+</header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About Software Engineering</a>
-        <a href="#languages">Programming Languages</a>
-        <a href="#careers">Career Opportunities</a>
-        <a href="#experience">My Experience</a>
-    </nav>
+<nav aria-label="Main navigation">
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('about',this)">About</button>
+    <button onclick="showPage('languages',this)">Programming Languages</button>
+    <button onclick="showPage('careers',this)">Career Opportunities</button>
+    <button onclick="showPage('experiences',this)">Student Experiences</button>
+    <button onclick="showPage('team',this)">Our Team</button>
+</nav>
 
-    <section id="home" class="hero">
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div class="hero-icon">💻🌐</div>
+
         <h2>Welcome to the World of Software Engineering!</h2>
 
         <p>
-            Technology is an important part of our daily lives.
-            Software Engineering helps us create applications,
-            websites and computer systems that make our lives easier.
+            Discover how technology, creativity and programming
+            are transforming the world around us.
         </p>
 
         <p>
-            On this website, you will discover what Software
-            Engineering is, popular programming languages,
-            career opportunities and my personal experience
-            as a student.
+            Explore software development, programming languages,
+            professional opportunities and the experiences
+            of future software engineers.
         </p>
 
-        <a href="#about" class="button">Explore More</a>
-    </section>
+        <button class="button" onclick="navigate('about')">
+            Start Exploring
+        </button>
 
-    <section id="about">
-        <h2>📖 About Software Engineering</h2>
+        <button class="button" onclick="navigate('experiences')">
+            Student Experiences
+        </button>
+    </div>
 
+    <div class="cards">
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>Technology</h3>
+            <p>Discover how software improves our daily lives.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Programming</h3>
+            <p>Explore the languages used to create digital solutions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Innovation</h3>
+            <p>Learn how software engineers build the future.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+
+    <h2>💻 About Software Engineering</h2>
+
+    <p class="intro">
+        Software Engineering combines technology, creativity
+        and problem-solving to develop useful digital solutions.
+    </p>
+
+    <div class="panel">
         <h3>What is Software Engineering?</h3>
 
         <p>
-            Software Engineering is a field of computer science
-            that focuses on designing, developing, testing
-            and maintaining software applications.
+            Software Engineering is a discipline that applies
+            engineering principles to the design, development,
+            testing and maintenance of software systems.
         </p>
 
         <p>
-            Software engineers use programming languages,
-            problem-solving skills and technology to create
-            solutions for different needs.
+            It focuses on creating reliable, efficient,
+            secure and maintainable software that meets
+            the needs of users and organizations.
         </p>
+    </div>
 
-        <h3>Why is Software Engineering Important?</h3>
+    <h3>Why is Software Engineering Important?</h3>
 
-        <p>
-            Software Engineering is important because software
-            is used in education, healthcare, transportation,
-            communication, business and entertainment.
-        </p>
-
-        <p>
-            It helps people work more efficiently, communicate
-            easily and solve real-world problems.
-        </p>
-    </section>
-
-    <section id="languages">
-        <h2>👩‍💻 Programming Languages</h2>
-
-        <p>
-            Programming languages allow developers to communicate
-            instructions to computers. Each language has
-            different characteristics and applications.
-        </p>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Python</h3>
-                <p>
-                    Python is popular for artificial intelligence,
-                    automation and data analysis.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Java</h3>
-                <p>
-                    Java is commonly used to develop enterprise
-                    applications and backend systems.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>C++</h3>
-                <p>
-                    C++ is used in systems programming,
-                    game development and applications
-                    that require high performance.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>JavaScript</h3>
-                <p>
-                    JavaScript helps developers create
-                    interactive websites and web applications.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>SQL</h3>
-                <p>
-                    SQL is a language used to manage and
-                    query information in relational databases.
-                </p>
-            </div>
-
+    <div class="cards">
+        <div class="card">
+            <div class="icon">🏥</div>
+            <h3>Healthcare</h3>
+            <p>Software supports medical records, appointments and hospital systems.</p>
         </div>
-    </section>
 
-    <section id="careers">
-        <h2>🚀 Career Opportunities</h2>
-
-        <p>
-            Software Engineering offers many career
-            opportunities in the technology industry.
-        </p>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Software Developer</h3>
-                <p>
-                    Designs, creates and maintains
-                    software applications.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Web Developer</h3>
-                <p>
-                    Creates websites and web applications
-                    for different purposes.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Database Administrator</h3>
-                <p>
-                    Organizes, manages and protects
-                    information stored in databases.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Cybersecurity Specialist</h3>
-                <p>
-                    Helps protect computer systems,
-                    networks and information.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>AI Engineer</h3>
-                <p>
-                    Develops intelligent systems
-                    using artificial intelligence.
-                </p>
-            </div>
-
+        <div class="card">
+            <div class="icon">🎓</div>
+            <h3>Education</h3>
+            <p>Educational platforms make learning more accessible.</p>
         </div>
-    </section>
 
-    <section id="experience">
-        <h2>🎓 My Experience as a Software Engineering Student</h2>
+        <div class="card">
+            <div class="icon">🏦</div>
+            <h3>Business</h3>
+            <p>Software helps organizations manage information and services.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Communication</h3>
+            <p>Applications connect people around the world.</p>
+        </div>
+    </div>
+
+    <h3>Software Development Life Cycle</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Stage</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Planning</td>
+                    <td>Identify problems, goals and requirements.</td>
+                </tr>
+                <tr>
+                    <td>Design</td>
+                    <td>Define the structure and architecture of the system.</td>
+                </tr>
+                <tr>
+                    <td>Development</td>
+                    <td>Write the code and implement the solution.</td>
+                </tr>
+                <tr>
+                    <td>Testing</td>
+                    <td>Detect errors and verify software quality.</td>
+                </tr>
+                <tr>
+                    <td>Deployment</td>
+                    <td>Make the software available to users.</td>
+                </tr>
+                <tr>
+                    <td>Maintenance</td>
+                    <td>Fix problems and introduce improvements.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- PROGRAMMING LANGUAGES -->
+<section id="languages" class="page">
+
+    <h2>👩‍💻 Programming Languages</h2>
+
+    <p class="intro">
+        Programming languages are tools that developers use
+        to create software, websites, applications and systems.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🐍</div>
+            <h3>Python</h3>
+            <p>Popular for artificial intelligence, automation and data analysis.</p>
+            <p><strong>Example:</strong> Machine learning applications.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☕</div>
+            <h3>Java</h3>
+            <p>Used for enterprise applications and backend development.</p>
+            <p><strong>Example:</strong> Business management systems.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>C++</h3>
+            <p>Known for performance and control over computer resources.</p>
+            <p><strong>Example:</strong> Game engines and system software.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>JavaScript</h3>
+            <p>Creates interactive websites and web applications.</p>
+            <p><strong>Example:</strong> Interactive online platforms.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🗄️</div>
+            <h3>SQL</h3>
+            <p>Used to query and manage relational databases.</p>
+            <p><strong>Example:</strong> Student information databases.</p>
+        </div>
+
+    </div>
+
+    <h3>Programming Languages Comparison</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Language</th>
+                    <th>Main Area</th>
+                    <th>Common Application</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Python</td><td>AI and automation</td><td>Data analysis</td></tr>
+                <tr><td>Java</td><td>Enterprise software</td><td>Backend systems</td></tr>
+                <tr><td>C++</td><td>Systems programming</td><td>Game engines</td></tr>
+                <tr><td>JavaScript</td><td>Web development</td><td>Interactive websites</td></tr>
+                <tr><td>SQL</td><td>Databases</td><td>Information management</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- CAREERS -->
+<section id="careers" class="page">
+
+    <h2>🚀 Career Opportunities</h2>
+
+    <p class="intro">
+        Software Engineering offers opportunities in many
+        industries, including education, healthcare,
+        finance, entertainment and technology.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Software Developer</h3>
+            <p>Creates, tests and maintains software applications.</p>
+            <p><strong>Skills:</strong> Programming, testing and problem-solving.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Web Developer</h3>
+            <p>Builds websites and web applications.</p>
+            <p><strong>Skills:</strong> HTML, CSS and JavaScript.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🗄️</div>
+            <h3>Database Administrator</h3>
+            <p>Manages and protects organizational databases.</p>
+            <p><strong>Skills:</strong> SQL, security and database management.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔐</div>
+            <h3>Cybersecurity Specialist</h3>
+            <p>Helps protect networks, applications and information.</p>
+            <p><strong>Skills:</strong> Security analysis and risk management.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤖</div>
+            <h3>AI Engineer</h3>
+            <p>Develops systems that use artificial intelligence.</p>
+            <p><strong>Skills:</strong> Python, mathematics and machine learning.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Mobile App Developer</h3>
+            <p>Creates applications for smartphones and tablets.</p>
+            <p><strong>Skills:</strong> Mobile programming and interface design.</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>Essential Skills for Software Engineers</h3>
+        <p>
+            Successful software engineers combine technical
+            knowledge with communication, teamwork,
+            creativity, continuous learning and logical thinking.
+        </p>
+    </div>
+
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences" class="page">
+
+    <h2>🎓 Student Experiences</h2>
+
+    <p class="intro">
+        Every student has a different journey.
+        Learning Software Engineering involves challenges,
+        discoveries and opportunities for personal growth.
+    </p>
+
+    <div class="panel">
+        <h3>Learning Software Engineering</h3>
 
         <p>
-            My name is Jessica, and I am a Software Engineering
-            student at ESPOCH in Ecuador.
+            As Software Engineering students at ESPOCH,
+            we explore programming, databases,
+            data structures and operating systems.
         </p>
 
         <p>
-            During my studies, I have learned about programming,
-            databases, data structures and operating systems.
-            These subjects have helped me understand how
-            computers and software applications work.
+            These subjects help us develop logical thinking,
+            technical abilities and problem-solving skills.
+            Although some topics can be challenging,
+            practice and teamwork help us improve.
         </p>
 
         <p>
-            One of the most interesting parts of studying
-            Software Engineering is learning how to solve
-            problems using programming and logical thinking.
+            We believe that technology provides opportunities
+            to create innovative solutions for society.
         </p>
+    </div>
+
+    <div class="panel">
+        <h3>💬 Share Your Experience</h3>
 
         <p>
-            Although learning new technologies can sometimes
-            be challenging, every experience helps me improve
-            my knowledge and develop new skills.
+            Are you a Software Engineering student?
+            Tell us about your academic journey!
         </p>
 
-        <p>
-            My goal is to continue learning and become
-            a professional who can create useful technological
-            solutions for society.
-        </p>
-    </section>
+        <form id="experienceForm">
 
-    <footer>
-        <p>The World of Software Engineering</p>
-        <p>Created by Jessica | ESPOCH | Ecuador</p>
-    </footer>
+            <label for="studentName">Your Name</label>
+            <input type="text" id="studentName"
+                   maxlength="70" required>
+
+            <label for="semester">Your Semester</label>
+            <select id="semester" required>
+                <option value="">Select your semester</option>
+                <option>First</option>
+                <option>Second</option>
+                <option>Third</option>
+                <option>Fourth</option>
+                <option>Fifth</option>
+                <option>Sixth</option>
+                <option>Seventh</option>
+                <option>Eighth</option>
+                <option>Ninth or higher</option>
+            </select>
+
+            <label for="opinion">Your Experience</label>
+            <textarea id="opinion" maxlength="1000"
+                      required></textarea>
+
+            <button type="submit" class="button">
+                Submit Experience
+            </button>
+
+        </form>
+
+        <p id="formMessage" role="status" aria-live="polite"></p>
+    </div>
+
+</section>
+
+<!-- TEAM -->
+<section id="team" class="page">
+
+    <h2>👩‍💻 Our Team</h2>
+
+    <p class="intro">
+        Meet the students behind The World of Software Engineering.
+        We are Software Engineering students at ESPOCH, Ecuador.
+    </p>
+
+    <div class="cards">
+
+        <div class="card team-card">
+            <div class="avatar">👩‍💻</div>
+            <h3>Katherine Mishell Chuquisala Carrasco</h3>
+            <p>Software Engineering Student</p>
+            <p>ESPOCH - Ecuador</p>
+        </div>
+
+        <div class="card team-card">
+            <div class="avatar">👩‍💻</div>
+            <h3>Gabriela Lisbeth Chimborazo Sucuy</h3>
+            <p>Software Engineering Student</p>
+            <p>ESPOCH - Ecuador</p>
+        </div>
+
+        <div class="card team-card">
+            <div class="avatar">👩‍💻</div>
+            <h3>Jessica Thalia Guerrero Yari</h3>
+            <p>Software Engineering Student</p>
+            <p>ESPOCH - Ecuador</p>
+        </div>
+
+        <div class="card team-card">
+            <div class="avatar">👩‍💻</div>
+            <h3>Ximena Elizabeth Orozco Sánchez</h3>
+            <p>Software Engineering Student</p>
+            <p>ESPOCH - Ecuador</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <h3>The World of Software Engineering</h3>
+    <p>Educational Website | ESPOCH | Ecuador</p>
+    <p>Created by the Software Engineering Student Team</p>
+</footer>
+
+<script>
+function showPage(id, button) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    const page = document.getElementById(id);
+    if (!page) return;
+
+    page.classList.add('active');
+
+    if (button) {
+        button.classList.add('active');
+    }
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function navigate(id) {
+    const buttons = document.querySelectorAll('nav button');
+    const ids = ['home','about','languages','careers','experiences','team'];
+    const index = ids.indexOf(id);
+
+    if (index !== -1) {
+        showPage(id, buttons[index]);
+    }
+}
+
+document.getElementById('experienceForm')
+    .addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        document.getElementById('formMessage').textContent =
+            'Thank you! This is a demonstration form. ' +
+            'Your experience has not been published yet.';
+
+        this.reset();
+    });
+</script>
 
 </body>
 </html>
-        
